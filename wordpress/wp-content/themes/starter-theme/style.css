@@ -1,0 +1,19 @@
+/*
+Theme Name:  Starter Theme
+Theme URI:   https://github.com/UbaidAhmedAwan/wp-docker-compose-starter
+Author:      Ubaid Ahmed Awan
+Author URI:  https://github.com/UbaidAhmedAwan
+Description: Minimal classic-PHP theme scaffold with semantic HTML, sensible enqueue patterns, and theme support flags ready to extend. Pair with the included Example Plugin.
+Version:     1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 8.1
+License:     GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: starter-theme
+Tags: minimal, custom-logo, threaded-comments, translation-ready
+*/
+
+/* style.css is intentionally minimal — real styles live in assets/css/app.css
+   and are enqueued from functions.php. This file exists only to satisfy
+   WordPress's theme header requirement. */

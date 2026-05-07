@@ -1,0 +1,49 @@
+# Environment
+.env
+.env.local
+*.env.bak
+
+# WordPress core (managed by Docker volume)
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/*.php
+!wordpress/wp-content/
+wordpress/wp-content/*
+!wordpress/wp-content/themes/
+!wordpress/wp-content/plugins/
+!wordpress/wp-content/.gitkeep
+
+# Uploads, cache, logs — never commit
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/wflogs/
+wordpress/wp-content/backup-db/
+wordpress/wp-content/backups/
+wordpress/wp-content/debug.log
+wordpress/wp-content/advanced-cache.php
+wordpress/wp-content/object-cache.php
+
+# Composer / Node
+**/vendor/
+**/node_modules/
+**/composer.lock
+
+# DB dumps
+scripts/db-backups/*.sql
+scripts/db-backups/*.gz
+!scripts/db-backups/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+dist/
+build/
+*.log
