@@ -1,5 +1,7 @@
 # WP Docker Compose Starter
 
+[![License: GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg?style=flat-square)](LICENSE) [![WordPress](https://img.shields.io/badge/WordPress-latest-21759b.svg?style=flat-square)](https://wordpress.org) [![PHP](https://img.shields.io/badge/PHP-8-777bb4.svg?style=flat-square)](https://www.php.net) [![MySQL](https://img.shields.io/badge/MySQL-8-4479a1.svg?style=flat-square)](https://www.mysql.com) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ed.svg?style=flat-square)](https://docs.docker.com/compose/) [![Make](https://img.shields.io/badge/Build-Make-427819.svg?style=flat-square)](https://www.gnu.org/software/make/)
+
 A no-nonsense local development environment for WordPress. Spin up a fresh, fully installed WP site with one command, then start writing real code in real PHP files on your host machine.
 
 After 30+ shipped WordPress sites I got tired of the same friction every time I started a new project: a different "local" app on every laptop, mystery PHP versions, mail going to the wrong inbox, and the 5-minute install wizard. So I built this.
@@ -24,7 +26,7 @@ cd mysite
 make setup
 ```
 
-That's it. `make setup` copies `.env.example` to `.env`, brings the stack up, waits for MySQL to be healthy, runs `wp core install`, sets pretty permalinks, and activates the bundled theme and plugin. Open http://localhost:8080 — you should see a real homepage.
+That's it. `make setup` copies `.env.example` to `.env`, brings the stack up, waits for MySQL to be healthy, runs `wp core install`, sets pretty permalinks, and activates the bundled theme and plugin. Open http://localhost:8080 and you should see a real homepage.
 
 If you want different credentials or ports, edit `.env` first, then run `make setup`.
 
@@ -73,7 +75,7 @@ Most "local WP" tools (you know the ones) are great on day one and a problem on 
             └── starter-theme/  # Classic-PHP theme with sensible defaults
 ```
 
-WordPress core, uploads, and `wp-admin/wp-includes` all live in named Docker volumes — so they aren't in git. Your custom code is the only thing under version control.
+WordPress core, uploads, and `wp-admin/wp-includes` all live in named Docker volumes, so they aren't in git. Your custom code is the only thing under version control.
 
 ## The bundled plugin
 
@@ -96,7 +98,7 @@ Or drop `[example_greeting name="World"]` into a page.
 
 ## The bundled theme
 
-`wp-content/themes/starter-theme/` is a small, opinionated classic-PHP theme. No block-theme experiments here — that's a different repo. What you get:
+`wp-content/themes/starter-theme/` is a small, opinionated classic-PHP theme. No block-theme experiments here; that's a different repo. What you get:
 
 - Semantic HTML structure (`<header>`, `<main>`, `<footer>`, `<nav>`, `<article>`)
 - A skip-link and proper screen-reader styles for a11y
@@ -111,20 +113,30 @@ It will render a homepage on a fresh install. Style it, fork it, tear it apart.
 
 Things this repo deliberately doesn't ship, but that you should add the moment you outgrow it:
 
-- **Vite or esbuild** for theme assets — drop a `package.json` next to `style.css` and point the enqueue at `dist/`.
-- **Custom post types** — add `src/PostTypes/` to the example plugin and register from `Plugin::boot()`.
+- **Vite or esbuild** for theme assets. Drop a `package.json` next to `style.css` and point the enqueue at `dist/`.
+- **Custom post types**. Add `src/PostTypes/` to the example plugin and register from `Plugin::boot()`.
 - **PHPUnit + Brain Monkey** for unit tests, plus `wp-browser` for integration.
-- **A CI pipeline** — PHPCS with WPCS, plus `wp db check` against a fresh container, runs cleanly in GitHub Actions.
-- **Xdebug** — uncomment a service override in a `docker-compose.override.yml` (gitignored) so you don't pay the perf cost when you don't need it.
-- **HTTPS in dev** — add a Caddy or Traefik service in front for `https://mysite.test`.
+- **A CI pipeline**. PHPCS with WPCS, plus `wp db check` against a fresh container, runs cleanly in GitHub Actions.
+- **Xdebug**. Uncomment a service override in a `docker-compose.override.yml` (gitignored) so you don't pay the perf cost when you don't need it.
+- **HTTPS in dev**. Add a Caddy or Traefik service in front for `https://mysite.test`.
 
 ## Conventions I follow in this repo
 
 - The `.env` file is local-only. Anything that should ship is in `.env.example`.
 - Database dumps go to `scripts/db-backups/` and are gitignored except for a `.gitkeep`.
 - Bash scripts use `set -euo pipefail` and exit non-zero on any failure. Every `setup.sh` step has a clear log line so failures point you at the cause.
-- Composer is not required to use the plugin — but if you run `composer install`, the proper autoloader wins.
+- Composer is not required to use the plugin, but if you run `composer install`, the proper autoloader wins.
 
 ## License
 
 GPL-2.0-or-later, matching WordPress itself.
+
+## Author
+
+Built by **Ubaid Ahmed Awan**, Senior Full-Stack Engineer.
+30+ shipped WordPress sites in past roles. Currently solo engineer at [Signal](https://www.learnsignal.com), where I built and maintain Learnsignal: marketing site, custom Next.js LMS, Stripe billing, study planner, and course delivery.
+
+- Portfolio: [ubaidahmedawan.github.io](https://ubaidahmedawan.github.io)
+- LinkedIn: [linkedin.com/in/ubaidahmedawan](https://linkedin.com/in/ubaidahmedawan)
+- GitHub: [@UbaidAhmedAwan](https://github.com/UbaidAhmedAwan)
+
